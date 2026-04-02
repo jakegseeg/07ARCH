@@ -1,0 +1,289 @@
+/* Prevent adjustments of font size after orientation changes.  */
+html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  height: 100%;
+}
+
+/*---- apply a natural box layout model to all elements -------*/
+* {
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box; /*---- padding is inside, margin is outside -------*/
+}
+
+body {
+  height: 100%;
+  font-family: $defaultFont;
+  font-weight: $normalWeight;
+  color: $primaryColor;
+  /* use a page grid so we can place the nav into a bottom row on small screens */
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+}
+
+#headerWrapper {
+  background-color: $primaryColor;
+  color: #fff;
+  padding: $gutter;
+  text-align: center;
+}
+
+header {
+  display: grid;
+  /* logo, title, phone / hamburger - three columns; third column reserved for hamburger */
+  grid-template-columns: 50px auto 44px;
+  column-gap: $gutter;
+  align-items: center;
+  padding: 0.5rem $gutter;
+  span {
+    font-size: 1.6rem;
+    font-weight: $lightWeight;
+    color: #fff;
+  }
+
+  .header-phone {
+    margin-left: auto;
+    color: #fff;
+    text-decoration: none;
+    font-weight: $boldWeight;
+    font-size: 0.95rem;
+    align-self: center;
+  }
+
+  /* ensure the primary nav (hamburger) sits in the rightmost grid column */
+  /* the hamburger anchor sits in the rightmost grid column */
+  .hamburger {
+    justify-self: end;
+    align-self: center;
+  }
+}
+
+/* --------------------------------------NAV SECTION --------------------------------------------------*/
+
+/* shared styling for the hamburger (in header) and close icon (in nav) */
+.hamburger,
+.nav-close {
+  display: block; /* block-level so we can right-align */
+  text-align: right;
+  text-decoration: none; /* remove underline */
+  color: #333; /* dark gray for visual consistency */
+  font-weight: $boldWeight;
+}
+
+/* make the hamburger slightly larger so it visually matches the close icon */
+.hamburger {
+  font-size: 1.4rem;
+  color: #fff;
+}
+
+/* make sure the close icon has breathing room from the screen edge */
+.nav-close {
+  padding: 0.5rem 1rem;
+  font-size: 1.25rem;
+}
+
+/* Navigation wrapper (direct child of body) sits in the bottom grid row on small screens */
+#navLinks {
+  grid-row: 4;
+  width: 100%;
+  height: 100vh; /* make the nav fill the screen height on small devices */
+  background-color: #fff;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; /* content (close icon + right-aligned menu) */
+  padding-top: 0.25rem;
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 1.5rem $gutter 0 $gutter;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    width: 100%;
+    align-items: flex-end;
+
+    li {
+      width: 100%;
+      a {
+        display: block;
+        padding: 0.75rem 1.25rem;
+        text-decoration: none;
+        color: $secondaryColor; /* use secondary for wayfinding */
+        font-size: 1.25rem;
+      }
+      &.active a {
+        background-color: $secondaryColor;
+        color: white;
+        font-weight: $normalWeight;
+      }
+    }
+  }
+}
+
+/* -----------------------------------nav ends -------------------------------*/
+
+//--------------------------------- MAIN CONTENT ----------------------------------
+
+form.my-form {
+  margin: 1rem $gutter;
+
+  label {
+    display: block;
+    font-size: 0.8rem;
+    color: $secondaryColor;
+    padding-top: 0.2rem;
+  }
+  h3 {
+    font-size: 0.9rem;
+    color: $primaryColor;
+    margin: 1.5rem 0 0.2rem 0;
+    border-bottom: 1px solid $primaryColor;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="password"],
+  select {
+    display: block;
+    margin: 0.1rem 0 1rem 0;
+    border: 1px solid #999;
+    border-radius: 5px 5px;
+    border-bottom-width: 2px;
+    border-bottom-color: $accentColor;
+    font-size: 1rem;
+    color: $secondaryColor;
+    width: 250px;
+    padding: 0.5rem $gutter;
+  }
+
+  input:required {
+    border-bottom-color: rgb(255, 0, 0);
+  }
+  input:focus {
+    border-bottom-color: #1d0c8a;
+  }
+  /* When a required input becomes valid, set the bottom border to green
+     (we use border-bottom-color because the design emphasizes a thicker
+     bottom border and previous rules set that explicitly). */
+  input:required:valid {
+    border-bottom-color: rgb(53, 152, 19);
+  }
+
+  input[type="submit"] {
+    border: none;
+    background-color: $primaryColor;
+    color: white;
+    border-radius: 1rem;
+    padding: 0.75rem 1.5rem;
+    margin: 2rem 0;
+    width: 250px;
+    font-size: 1.2rem;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+//--------------------------------- MAIN CONTENT END ----------------------------------
+
+// begin footer
+
+#footerWrapper {
+  background-color: $primaryColor;
+}
+footer {
+  padding: 0.5rem $gutter;
+  /* layout the three footer columns: contact, social, location */
+  div {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  // optional section styles
+
+  section.contact {
+    p {
+      font-size: 1.2rem;
+      margin: 0.5rem 0;
+      color: #fff;
+    }
+    ion-icon {
+      color: #fff;
+      padding-right: 5px;
+    }
+    /* make contact links (email, phone, portfolio) match white color and remove underline */
+    a {
+      color: #fff;
+      text-decoration: none;
+    }
+  } // end contact
+
+  section.social {
+    /* stack heading over the icons; align to the right when laid out in the footer */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+
+    h2 {
+      margin: 0 0 0.5rem 0;
+      align-self: center;
+      text-align: center;
+      color: #fff;
+    }
+
+    /* remove default list styling and lay icons out horizontally */
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      align-self: flex-end;
+    }
+
+    ul li {
+      margin: 0;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0.25rem;
+      padding: 0.5rem;
+      color: rgb(255, 255, 255);
+      text-decoration: none;
+      &:hover {
+        color: $fontColor;
+      }
+    }
+
+  } // end social
+
+  section.location {
+    font-size: 1rem;
+    color: #fff;
+  } // end location
+
+  p.legal {
+    margin: 0;
+    font-weight: $lightWeight;
+    text-align: center;
+    color: rgb(255, 255, 255);
+  }
+      a {
+      color: #fff;
+      text-decoration: none;
+    }
+}

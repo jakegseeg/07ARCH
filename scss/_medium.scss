@@ -1,0 +1,104 @@
+#headerWrapper {
+  header {
+    padding: 2rem $gutter;
+    /* medium screens: slightly larger icon */
+    ion-icon {
+      font-size: 2.4rem;
+      color: rgb(255, 255, 255);
+      line-height: 1;
+      display: inline-block;
+    }
+  }
+  h1 {
+    font-size: 2rem;
+  }
+}
+
+/* Constrain header and nav to the same centered content width so left edges align */
+header {
+  max-width: 960px;
+  margin: 0 auto;
+  padding-left: $gutter;
+  padding-right: $gutter;
+  box-sizing: border-box;
+
+  /* make room for logo, title, phone and (possibly) other items */
+  grid-template-columns: 50px auto auto;
+
+}
+
+/* ensure the nav content (when shown inline) sits at the right edge */
+#navLinks {
+  display: flex;
+  justify-content: flex-start; /* align items left-to-right within the centered container */
+}
+ 
+/*----------------------------------------- NAV SECTION ----------------------------------------- */
+
+/* Restore normal flow and hide mobile-only icons */
+body {
+  display: block;
+}
+
+.hamburger,
+.nav-close {
+  display: none;
+}
+
+/* Nav becomes an inline/horizontal nav at medium+ sizes */
+#navLinks {
+  grid-row: auto;
+  height: auto;
+  background: transparent;
+  box-shadow: none;
+  /* center nav content to align with header */
+  max-width: 960px;
+  margin: 0 auto;
+  padding-left: $gutter;
+  padding-right: $gutter;
+  border-bottom: 1px solid rgba(0,0,0,0.06); /* optional bottom border */
+
+  ul {
+    display: flex;
+    flex-direction: row; /* ensure items flow left-to-right */
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+    padding: .25rem 0;
+    list-style: none;
+
+    /* make sure each list item sizes to its content (left-to-right flow) */
+    li {
+      flex: 0 0 auto;
+      width: auto;
+      display: inline-block; /* make sure items sit side-by-side */
+    }
+
+    li a {
+      padding: .4rem 1rem;
+      text-decoration: none; /* remove any borders/underlines */
+      color: $fontColor;
+    }
+
+    li a:hover {
+      text-decoration: underline 4px $accentColor;
+    }
+  }
+}
+
+
+
+/*----------------------------------------- NAV SECTION ----------------------------------------- */
+
+@for $i from 1 through 12 {
+  $width: calc($i/12) *100%;
+  .medium-#{$i} {flex-basis: $width;}
+
+}
+
+footer div {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+}

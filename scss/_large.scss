@@ -1,0 +1,82 @@
+header, main, footer {
+    max-width: 960px;
+    margin: auto;
+}
+
+/* large screens: bigger header icon and title */
+header {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    h1 {
+        font-size: 2.6rem;
+        margin: 0;
+    }
+    ion-icon {
+        font-size: 3rem;
+        color: rgb(255, 255, 255);
+        line-height: 1;
+        display: inline-block;
+    }
+}
+
+/* push primary nav to the far right inside the flex header */
+/* push nav to the far right inside the flex header */
+#navLinks {
+    margin-left: auto;
+    align-self: center;
+}
+
+
+
+
+/* NAV: use #navLinks so large screens match medium and small behaviors */
+.hamburger,
+.nav-close {
+  display: none;
+}
+
+#navLinks ul {
+    display: flex;
+    flex-direction: row; /* ensure left-to-right */
+    justify-content: flex-start; /* left-to-right layout on large screens */
+    align-items: center;
+    gap: 1.25rem;
+}
+
+/* prevent items stretching so they sit right-aligned */
+#navLinks ul li {
+    flex: 0 0 auto;
+    display: inline-block;
+}
+#navLinks ul li a { padding: .5rem .9rem; }
+
+/* Align header and nav inner container to the same content width */
+header {
+    max-width: 960px;
+    margin: 0 auto;
+    padding-left: $gutter;
+    padding-right: $gutter;
+    box-sizing: border-box;
+}
+
+#navWrapper nav ul {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 $gutter;
+    box-sizing: border-box;
+}
+
+/* end nav cosas */
+
+
+@for $i from 1 through 12 {
+  $width: calc($i/12) *100%;
+  .large-#{$i} {flex-basis: $width;}
+
+}
+
+footer div {
+    display: grid;
+    grid-template-columns: auto auto auto;
+}
